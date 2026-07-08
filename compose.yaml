@@ -1,0 +1,12 @@
+services:
+  cloudnova-agent:
+    build: .
+    ports:
+      - "8501:8501"
+    # Makes the host machine (where Ollama runs) reachable as host.docker.internal
+    # on all platforms, including Linux.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Persists database changes and trace logs back to your project folder.
+      - .:/app
